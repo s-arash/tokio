@@ -27,7 +27,12 @@ quote = "1"
 syn = { version = "3.0", features = ["full"] }
 
 [dev-dependencies]
+
+[target.'cfg(not(target_env = "sgx"))'.dev-dependencies]
 tokio = { version = "1.0.0", features = ["full", "test-util"] }
+
+[target.'cfg(target_env = "sgx")'.dev-dependencies]
+tokio = { version = "1.0.0", features = ["full-sgx", "test-util"] }
 
 [package.metadata.docs.rs]
 all-features = true

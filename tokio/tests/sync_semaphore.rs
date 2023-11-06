@@ -1,4 +1,4 @@
-#![cfg(feature = "sync")]
+#![cfg(any(feature = "sync", feature = "full-sgx"))]
 
 #[cfg(all(target_family = "wasm", target_os = "unknown"))]
 use wasm_bindgen_test::wasm_bindgen_test as test;

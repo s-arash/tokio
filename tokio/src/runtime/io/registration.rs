@@ -129,7 +129,7 @@ impl Registration {
 
     // Uses the poll path, requiring the caller to ensure mutual exclusion for
     // correctness. Only the last task to call this function is notified.
-    #[cfg(not(all(target_os = "wasi", target_env = "p1")))]
+    #[cfg(not(any(all(target_os = "wasi", target_env = "p1"), target_env = "sgx")))]
     pub(crate) fn poll_read_io<R>(
         &self,
         cx: &mut Context<'_>,

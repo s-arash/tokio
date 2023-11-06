@@ -1,6 +1,7 @@
 #![warn(rust_2018_idioms)]
 #![cfg(any(
     feature = "full",
+    feature = "full-sgx",
     all(target_os = "emscripten", feature = "rt", feature = "macros")
 ))]
 

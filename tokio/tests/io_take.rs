@@ -1,6 +1,6 @@
 #![warn(rust_2018_idioms)]
 #![cfg(any(
-    all(feature = "full", not(target_os = "wasi")), // Wasi does not support panic recovery
+    all(any(feature = "full", feature = "full-sgx"), not(target_os = "wasi")), // Wasi does not support panic recovery
     all(
         target_os = "emscripten",
         feature = "rt",

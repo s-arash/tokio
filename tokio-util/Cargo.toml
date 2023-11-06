@@ -50,7 +50,6 @@ hashbrown = { version = "0.15.0", default-features = false, optional = true }
 libc = { version = "0.2.168", optional = true } # Backs the LinesCodec and AnyDelimiterCodec delimiter scans via libc::memchr
 
 [dev-dependencies]
-tokio = { version = "1.0.0", features = ["full"] }
 tokio-test = "0.4.0"
 tokio-stream = "0.1"
 
@@ -59,6 +58,12 @@ futures = "0.3.0"
 futures-test = "0.3.5"
 parking_lot = "0.12.0"
 tempfile = "3.1.0"
+
+[target.'cfg(not(target_env = "sgx"))'.dev-dependencies]
+tokio = { version = "1.0.0", features = ["full"] }
+
+[target.'cfg(target_env = "sgx")'.dev-dependencies]
+tokio = { version = "1.0.0", features = ["full-sgx"] }
 
 [target.'cfg(loom)'.dev-dependencies]
 loom = { version = "0.7", features = ["futures", "checkpoint"] }
