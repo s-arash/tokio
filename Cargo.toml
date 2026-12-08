@@ -28,10 +28,8 @@ async-usercalls = { git = "https://github.com/fortanix/rust-sgx.git", branch = "
 enclave-runner = { git = "https://github.com/fortanix/rust-sgx", branch = "master" }
 sgx-isa = { git = "https://github.com/fortanix/rust-sgx", branch = "master" }
 sgxs = { git = "https://github.com/fortanix/rust-sgx", branch = "master" }
-# TODO: tokio 1.54 requires mio ^1.2, but fortanix/mio only has SGX ports for
-# mio 0.8.x (branches v0.8.9, v0.8.10, v0.8.11). The SGX backend must be ported
-# to mio 1.x before this patch can be re-enabled (pointing at the new branch):
-# mio = { git = "https://github.com/fortanix/mio", branch = "v1.2.x" }
+# SGX port of mio 1.x (see the fortanix/mio v0.8.x branches for earlier versions)
+mio = { git = "https://github.com/s-arash/mio", branch = "arash/sgx-port-1.2.5" }
 
 [workspace.metadata.spellcheck]
 config = "spellcheck.toml"

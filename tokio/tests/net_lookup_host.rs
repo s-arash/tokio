@@ -6,6 +6,7 @@
     feature = "io-util",
     not(all(target_os = "wasi", target_env = "p1")),
 ))]
+#![cfg(not(target_env = "sgx"))] // no DNS resolution inside SGX; excluded on SGX since 1.36
 
 use tokio::net;
 use tokio_test::assert_ok;

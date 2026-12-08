@@ -7,6 +7,7 @@
     feature = "io-util",
     not(all(target_os = "wasi", target_env = "p1")),
 ))]
+#![cfg(not(target_env = "sgx"))] // no `TcpSocket` on SGX
 
 use std::time::Duration;
 use tokio::net::TcpSocket;

@@ -1,4 +1,5 @@
 #![cfg(feature = "rt")]
+#![cfg(not(target_env = "sgx"))] // excluded on SGX since 1.36
 
 #[test]
 #[cfg(all(feature = "sync", feature = "time"))]

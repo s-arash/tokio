@@ -166,11 +166,9 @@ mockall = "0.13.0"
 async-stream = "0.3"
 futures-concurrency = "7.6.3"
 
-[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
-proptest = "1"
-
 [target.'cfg(not(any(target_family = "wasm", target_env = "sgx")))'.dev-dependencies]
 socket2 = "0.6.0"
+proptest = "1"
 
 [target.'cfg(all(not(target_env = "sgx"), any(not(target_family = "wasm"), target_os = "emscripten")))'.dev-dependencies]
 tempfile = "3.1.0"

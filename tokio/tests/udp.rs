@@ -1,13 +1,14 @@
 #![warn(rust_2018_idioms)]
 // WASIp1 doesn't support bind
-// No UDP sockets on miri.
+// No UDP sockets on miri or SGX.
 #![cfg(all(
     feature = "net",
     feature = "macros",
     feature = "rt",
     feature = "io-util",
     not(all(target_os = "wasi", target_env = "p1")),
-    not(miri)
+    not(miri),
+    not(target_env = "sgx"),
 ))]
 
 use std::future::poll_fn;

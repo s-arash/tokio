@@ -302,7 +302,7 @@ mod test {
     use crate::runtime::metrics::histogram::h2_histogram::LogHistogram;
     use crate::runtime::metrics::histogram::HistogramType;
 
-    #[cfg(not(target_family = "wasm"))]
+    #[cfg(not(any(target_family = "wasm", target_env = "sgx")))] // proptest does not build on SGX
     mod proptests {
         use super::*;
         use crate::runtime::metrics::batch::duration_as_u64;

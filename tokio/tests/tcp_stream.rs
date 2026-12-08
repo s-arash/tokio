@@ -7,6 +7,7 @@
     feature = "io-util",
     not(all(target_os = "wasi", target_env = "p1")),
 ))]
+#![cfg(not(target_env = "sgx"))] // uses APIs unavailable on SGX (linger, `TcpSocket`); excluded on SGX since 1.36
 
 use tokio::io::{AsyncReadExt, AsyncWriteExt, Interest};
 use tokio::net::{TcpListener, TcpStream};
