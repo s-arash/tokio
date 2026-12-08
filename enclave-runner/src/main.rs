@@ -1,6 +1,7 @@
 use aesm_client::AesmClient;
 use clap::{Command, Arg, ArgAction};
 use enclave_runner::EnclaveBuilder;
+use enclave_runner_sgx::EnclaveBuilder as EnclaveBuilderSgx;
 
 #[cfg(windows)]
 use sgxs_loaders::enclaveapi::Sgx as IsgxDevice;
@@ -28,10 +29,12 @@ fn main() {
         .einittoken_provider(AesmClient::new())
         .build();
 
-    let mut enclave_builder = EnclaveBuilder::new(file.as_ref());
-    if let Err(_) = enclave_builder.coresident_signature() {
-        enclave_builder.dummy_signature();
+    let mut sgx_builder = EnclaveBuilderSgx::new(file.as_ref());
+    if let Err(_) = sgx_builder.coresident_signature() {
+        sgx_builder.dummy_signature();
     }
+
+    let mut enclave_builder = EnclaveBuilder::new(sgx_builder);
 
     if let Some(enclave_args) = args.get_many::<String>("enclave-args") {
         enclave_builder.args(enclave_args);

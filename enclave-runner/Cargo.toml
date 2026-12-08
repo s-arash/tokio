@@ -4,7 +4,8 @@ version = "0.1.0"
 edition = "2018"
 
 [dependencies]
-aesm-client = { version = "0.5", features = ["sgxs"] }
+aesm-client = { version = "0.6", features = ["sgxs"] }
 clap = "4.4"
-enclave-runner = "0.5"
-sgxs-loaders = "0.3.0"
+enclave-runner = "0.8"
+enclave-runner-sgx = "0.1"
+sgxs-loaders = "0.5"
